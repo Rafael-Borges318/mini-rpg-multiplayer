@@ -7,7 +7,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet"/>
 <style>
-/* ── Reset & base ─────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
   --gold:   #d4a017;
@@ -29,7 +28,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ── Background ───────────────────────────────────────── */
 #bg {
   position: fixed; inset: 0; z-index: 0;
   background:
@@ -46,7 +44,7 @@ body {
   );
 }
 
-/* ── Layout wrapper ───────────────────────────────────── */
+
 #app {
   position: relative; z-index: 1;
   max-width: 1100px;
@@ -57,7 +55,7 @@ body {
   gap: 16px;
 }
 
-/* ── Title ────────────────────────────────────────────── */
+
 h1 {
   font-family: 'Cinzel Decorative', serif;
   font-size: clamp(1.4rem, 4vw, 2.4rem);
@@ -67,7 +65,7 @@ h1 {
   letter-spacing: 2px;
 }
 
-/* ── Panels (parchment style) ─────────────────────────── */
+
 .panel {
   background: linear-gradient(135deg, #2a1500dd, #1a0d00ee);
   border: 2px solid var(--gold);
@@ -94,7 +92,7 @@ h1 {
   margin-bottom: 14px;
 }
 
-/* ── Join form ────────────────────────────────────────── */
+
 #join-screen { max-width: 480px; margin: 40px auto; }
 .form-group { margin-bottom: 14px; }
 label { display: block; font-size: .85rem; color: var(--gold); margin-bottom: 5px; }
@@ -112,7 +110,7 @@ input[type=text] {
 }
 input[type=text]:focus { border-color: var(--gold2); }
 
-/* Class picker */
+
 .class-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -135,7 +133,7 @@ input[type=text]:focus { border-color: var(--gold2); }
 .class-card .cname { font-size: .8rem; font-weight: 700; color: var(--gold2); margin-top: 4px; }
 .class-card .cstat { font-size: .7rem; color: #c8a86e; margin-top: 2px; }
 
-/* ── Buttons ──────────────────────────────────────────── */
+
 .btn {
   cursor: pointer;
   border: none;
@@ -180,7 +178,7 @@ input[type=text]:focus { border-color: var(--gold2); }
 .btn:hover:not(:disabled) { filter: brightness(1.1); }
 .btn:active:not(:disabled) { transform: translateY(1px) scale(.97); }
 
-/* ── Status bar ───────────────────────────────────────── */
+
 #status-bar {
   text-align: center;
   font-size: .9rem;
@@ -189,7 +187,7 @@ input[type=text]:focus { border-color: var(--gold2); }
 }
 #status-bar.error { color: #e74c3c; }
 
-/* ── Battle arena ─────────────────────────────────────── */
+
 #arena {
   display: none;
   gap: 16px;
@@ -201,7 +199,7 @@ input[type=text]:focus { border-color: var(--gold2); }
 }
 #arena.visible { display: grid; }
 
-/* Fighter cards */
+
 .fighter-card {
   display: flex;
   flex-direction: column;
@@ -270,7 +268,7 @@ input[type=text]:focus { border-color: var(--gold2); }
 .turn-indicator.visible { display: block; }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
 
-/* HP bar */
+
 .hp-bar-wrap {
   position: relative;
   height: 20px;
@@ -307,7 +305,7 @@ input[type=text]:focus { border-color: var(--gold2); }
   z-index: 1;
 }
 
-/* Floating damage number */
+
 .float-num {
   position: absolute;
   top: -30px; left: 50%;
@@ -329,7 +327,7 @@ input[type=text]:focus { border-color: var(--gold2); }
 .float-shield { color: #3498db; text-shadow: 0 1px 4px #000; }
 .float-special{ color: #e74c3c; font-size: 1.5rem; text-shadow: 0 0 12px #e74c3c; }
 
-/* Shield overlay */
+
 .shield-overlay {
   position: absolute;
   top: -6px; right: -6px;
@@ -343,7 +341,7 @@ input[type=text]:focus { border-color: var(--gold2); }
   50%    { transform: scale(1.15); }
 }
 
-/* ── Actions panel ────────────────────────────────────── */
+
 #actions-panel { grid-area: actions; }
 .action-btns {
   display: grid;
@@ -362,7 +360,7 @@ input[type=text]:focus { border-color: var(--gold2); }
   margin-top: 10px;
 }
 
-/* Shop */
+
 #shop { margin-top: 12px; }
 .shop-items { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
 .shop-item {
@@ -384,7 +382,7 @@ input[type=text]:focus { border-color: var(--gold2); }
 .shop-item .sdesc { color: #c8a86e; }
 .shop-item .scost { color: #f1c40f; font-weight: 700; }
 
-/* ── History panel ────────────────────────────────────── */
+
 #history-panel { grid-area: history; }
 #history-log {
   max-height: 230px;
@@ -412,7 +410,6 @@ input[type=text]:focus { border-color: var(--gold2); }
 .hist-entry.win     { border-color: #f1c40f; color: #f1c40f; font-weight: 700; }
 .hist-entry.sys     { border-color: #8e44ad; color: #c39bd3; }
 
-/* ── Chat ─────────────────────────────────────────────── */
 #chat-panel { }
 #chat-log {
   max-height: 160px;
@@ -466,7 +463,6 @@ input[type=text]:focus { border-color: var(--gold2); }
 }
 .emoji-btn:hover { border-color: var(--gold2); }
 
-/* ── Ranking ──────────────────────────────────────────── */
 #ranking-panel { }
 #ranking-list {
   display: flex;
@@ -484,7 +480,7 @@ input[type=text]:focus { border-color: var(--gold2); }
 .rank-name  { flex: 1; color: var(--parch); }
 .rank-wins  { color: var(--gold2); font-weight: 700; }
 
-/* ── Spectator badge ──────────────────────────────────── */
+
 #spec-badge {
   display: none;
   background: #4a1678cc;
@@ -497,7 +493,7 @@ input[type=text]:focus { border-color: var(--gold2); }
 }
 #spec-badge.visible { display: block; }
 
-/* ── Game over overlay ────────────────────────────────── */
+
 #game-over {
   display: none;
   position: fixed; inset: 0; z-index: 100;
@@ -519,7 +515,7 @@ input[type=text]:focus { border-color: var(--gold2); }
 .go-winner { font-size: 1.1rem; color: var(--parch); margin-bottom: 18px; }
 .go-btns   { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-/* ── Screen shake ─────────────────────────────────────── */
+
 @keyframes screenShake {
   0%,100%{ transform: translate(0,0); }
   20%    { transform: translate(-4px,3px); }
@@ -529,7 +525,7 @@ input[type=text]:focus { border-color: var(--gold2); }
 }
 .screen-shake { animation: screenShake .35s ease; }
 
-/* ── Waiting overlay ──────────────────────────────────── */
+
 #waiting {
   display: none;
   flex-direction: column;
@@ -547,14 +543,14 @@ input[type=text]:focus { border-color: var(--gold2); }
   0%,100%{opacity:1} 50%{opacity:.2}
 }
 
-/* ── Layout for big grid ──────────────────────────────── */
+
 #bottom-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
-/* ── Responsive ───────────────────────────────────────── */
+
 @media(max-width:640px){
   #arena { grid-template-columns: 1fr; grid-template-areas: "fighter1" "fighter2" "actions" "history"; }
   #bottom-row { grid-template-columns: 1fr; }
@@ -569,7 +565,6 @@ input[type=text]:focus { border-color: var(--gold2); }
 
   <h1>⚔️ Mini RPG Multiplayer</h1>
 
-  <!-- ── Join Screen ───────────────────────────────────── -->
   <div id="join-screen" class="panel">
     <div class="panel-title">Entrar na Batalha</div>
 
@@ -607,19 +602,15 @@ input[type=text]:focus { border-color: var(--gold2); }
     <div id="status-bar" style="margin-top:12px"></div>
   </div>
 
-  <!-- ── Spectator badge ───────────────────────────────── -->
   <div id="spec-badge">👁️ Você está assistindo como espectador</div>
 
-  <!-- ── Waiting ───────────────────────────────────────── -->
   <div id="waiting" class="panel">
     <div class="dots">⏳</div>
     <div style="font-size:1.1rem;color:var(--gold)">Aguardando oponente…</div>
     <div style="font-size:.85rem;color:#c8a86e">Compartilhe o nome da sala com um amigo!</div>
   </div>
 
-  <!-- ── Arena ─────────────────────────────────────────── -->
   <div id="arena">
-    <!-- Fighter 1 -->
     <div class="panel fighter-card" id="card-0">
       <div class="fighter-header">
         <div class="fighter-sprite" id="sprite-0">⚔️</div>
@@ -636,7 +627,6 @@ input[type=text]:focus { border-color: var(--gold2); }
       </div>
     </div>
 
-    <!-- Fighter 2 -->
     <div class="panel fighter-card" id="card-1">
       <div class="fighter-header">
         <div class="fighter-sprite" id="sprite-1">⚔️</div>
@@ -653,7 +643,6 @@ input[type=text]:focus { border-color: var(--gold2); }
       </div>
     </div>
 
-    <!-- Actions -->
     <div class="panel" id="actions-panel">
       <div class="panel-title">Ações</div>
       <div class="action-btns">
@@ -664,13 +653,11 @@ input[type=text]:focus { border-color: var(--gold2); }
       </div>
       <div class="cooldown-info" id="cd-info"></div>
 
-      <!-- Post-game ready section -->
       <div id="ready-section" style="display:none;margin-top:12px">
         <button class="btn btn-green" id="btn-ready" style="width:100%" onclick="requestRematch()">⚔️ Pronto para Revanche</button>
         <div id="ready-status" style="font-size:.8rem;color:#c8a86e;margin-top:8px;text-align:center;min-height:18px"></div>
       </div>
 
-      <!-- Gold & Shop -->
       <div class="gold-display" id="gold-display">💰 Ouro: 0</div>
       <div id="shop" class="panel" style="margin-top:12px;padding:12px">
         <div class="panel-title" style="font-size:.85rem">🏪 Loja (compre entre batalhas)</div>
@@ -697,16 +684,13 @@ input[type=text]:focus { border-color: var(--gold2); }
       </div>
     </div>
 
-    <!-- Combat History -->
     <div class="panel" id="history-panel">
       <div class="panel-title">📜 Histórico de Combate</div>
       <div id="history-log"></div>
     </div>
   </div>
 
-  <!-- ── Bottom row: chat + ranking ────────────────────── -->
   <div id="bottom-row" style="display:none">
-    <!-- Chat -->
     <div class="panel" id="chat-panel">
       <div class="panel-title">💬 Chat</div>
       <div id="chat-log"></div>
@@ -724,16 +708,14 @@ input[type=text]:focus { border-color: var(--gold2); }
       </div>
     </div>
 
-    <!-- Ranking -->
     <div class="panel" id="ranking-panel">
       <div class="panel-title">🏆 Ranking da Sala</div>
       <div id="ranking-list"><div style="color:#c8a86e;font-size:.85rem">Nenhuma vitória ainda…</div></div>
     </div>
   </div>
 
-</div><!-- /#app -->
+</div>
 
-<!-- ── Game Over Modal ────────────────────────────────── -->
 <div id="game-over">
   <div class="go-card">
     <div class="go-title" id="go-title">⚔️ Fim de Batalha!</div>
@@ -746,20 +728,14 @@ input[type=text]:focus { border-color: var(--gold2); }
 </div>
 
 <script>
-// ═══════════════════════════════════════════════════════════════════════════════
-//  State
-// ═══════════════════════════════════════════════════════════════════════════════
 let ws             = null;
 let myName         = '';
-let myIndex        = -1;   // 0 or 1 in fighters array
+let myIndex        = -1; // posição na lista de combatentes
 let isSpectator    = false;
 let selectedCls    = 'warrior';
 let myTurn         = false;
 let myRematchVoted = false;
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  Class picker
-// ═══════════════════════════════════════════════════════════════════════════════
 document.querySelectorAll('.class-card').forEach(card => {
   card.addEventListener('click', () => {
     document.querySelectorAll('.class-card').forEach(c => c.classList.remove('active'));
@@ -768,9 +744,6 @@ document.querySelectorAll('.class-card').forEach(card => {
   });
 });
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  Connect & join
-// ═══════════════════════════════════════════════════════════════════════════════
 document.getElementById('btn-join').addEventListener('click', joinGame);
 document.getElementById('inp-name').addEventListener('keydown', e => { if(e.key==='Enter') joinGame(); });
 document.getElementById('inp-room').addEventListener('keydown', e => { if(e.key==='Enter') joinGame(); });
@@ -799,9 +772,6 @@ function joinGame() {
   };
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  Message handler
-// ═══════════════════════════════════════════════════════════════════════════════
 function handleMsg(msg) {
   switch(msg.type) {
     case 'CONNECTED':   break;
@@ -819,7 +789,6 @@ function handleMsg(msg) {
   }
 }
 
-// ─── JOINED ──────────────────────────────────────────────────────────────────
 function onJoined(msg) {
   isSpectator = msg.isSpectator || false;
   document.getElementById('join-screen').style.display = 'none';
@@ -849,7 +818,6 @@ function onSpectatorState(msg) {
   }
 }
 
-// ─── BATTLE START ─────────────────────────────────────────────────────────────
 function onBattleStart(msg) {
   myRematchVoted = false;
 
@@ -871,21 +839,18 @@ function onBattleStart(msg) {
   addHistory(`⚔️ Batalha iniciada: ${fighters[0].clsEmoji} ${fighters[0].name} (${fighters[0].clsName}) vs ${fighters[1].clsEmoji} ${fighters[1].name} (${fighters[1].clsName})`, 'sys');
 }
 
-// ─── ACTION ──────────────────────────────────────────────────────────────────
 function onAction(msg) {
   const { action, actorName, damage, crit, blocked, healAmount, fighters, turnName, history } = msg;
 
   const actorIdx    = fighters.findIndex(f => f.name === actorName);
   const receiverIdx = 1 - actorIdx;
 
-  // Sprite animations
   animateSprite(actorIdx,    action === 'attack' ? 'attack-anim' : action === 'special' ? 'special-anim' : action === 'defend' ? 'defend-anim' : 'heal-anim');
   if (action === 'attack' || action === 'special') {
     animateSprite(receiverIdx, 'hit-anim');
     screenShake();
   }
 
-  // Floating numbers
   if (action === 'attack') {
     if (crit) spawnFloat(receiverIdx, `💥 CRÍTICO! -${damage}`, 'float-crit');
     else       spawnFloat(receiverIdx, `-${damage}`, 'float-dmg');
@@ -898,21 +863,18 @@ function onAction(msg) {
     spawnFloat(actorIdx, '🛡️ Defendendo', 'float-shield');
   }
 
-  // Update state
   renderFighters(fighters, turnName);
 
   myTurn = (turnName === myName);
   const me = fighters[myIndex < 0 ? 0 : myIndex];
   setActionButtons(myTurn && !isSpectator, me);
 
-  // History
   if (history) {
     document.getElementById('history-log').innerHTML = '';
     for (const h of history) addHistoryRaw(h);
   }
 }
 
-// ─── GAME OVER ───────────────────────────────────────────────────────────────
 function onGameOver(msg) {
   const { winnerName, loserName, fighters, ranking, history } = msg;
   const iWon = winnerName === myName;
@@ -920,13 +882,12 @@ function onGameOver(msg) {
   myRematchVoted = false;
 
   renderFighters(fighters, null);
-  // Disable all battle action buttons
   ['btn-attack','btn-defend','btn-special','btn-heal'].forEach(id => {
     document.getElementById(id).disabled = true;
   });
   document.getElementById('cd-info').textContent = '';
 
-  // Open shopping phase UI for both players (not spectators) simultaneously
+  // loja abre para ambos ao mesmo tempo
   if (!isSpectator) {
     const me = fighters[myIndex < 0 ? 0 : myIndex];
     document.getElementById('shop').style.display           = 'block';
@@ -943,7 +904,6 @@ function onGameOver(msg) {
   }
   if (ranking) updateRanking(ranking);
 
-  // Show result modal — both buttons always available
   document.getElementById('go-title').textContent           = iWon ? '🏆 Vitória!' : '💀 Derrota!';
   document.getElementById('go-msg').textContent             = `${winnerName} venceu a batalha!`;
   document.getElementById('btn-rematch-modal').disabled     = false;
@@ -954,7 +914,6 @@ function onGameOver(msg) {
   addHistory(`🏆 ${winnerName} venceu a batalha!`, 'win');
 }
 
-// ─── REMATCH VOTE ─────────────────────────────────────────────────────────────
 function onRematchVote(msg) {
   const { voterName, allReady } = msg;
 
@@ -965,7 +924,7 @@ function onRematchVote(msg) {
   }
 
   if (voterName === myName) {
-    // My vote was acknowledged by the server
+    // meu voto confirmado
     document.getElementById('btn-ready').disabled        = true;
     document.getElementById('btn-ready').textContent     = '⏳ Aguardando oponente…';
     document.getElementById('ready-status').textContent  = 'Aguardando oponente finalizar as compras…';
@@ -973,7 +932,7 @@ function onRematchVote(msg) {
     modalBtn.disabled    = true;
     modalBtn.textContent = '⏳ Aguardando…';
   } else {
-    // Opponent voted — I haven't yet
+    // oponente votou primeiro
     addChatSys(`🔄 ${voterName} está pronto para a revanche!`);
     document.getElementById('ready-status').textContent = myRematchVoted
       ? 'Aguardando oponente finalizar as compras…'
@@ -981,7 +940,6 @@ function onRematchVote(msg) {
   }
 }
 
-// ─── CHAT ─────────────────────────────────────────────────────────────────────
 function onChat(msg) {
   const cls = msg.senderName === myName ? 'me' : msg.isSpectator ? 'spec' : 'them';
   const el  = document.createElement('div');
@@ -992,21 +950,16 @@ function onChat(msg) {
   log.scrollTop = log.scrollHeight;
 }
 
-// ─── BUY OK ──────────────────────────────────────────────────────────────────
 function onBuyOk(msg) {
   updateGold(msg.player);
   updateShopState(msg.player);
   addChatSys(`🛒 Você comprou um item!`);
 }
 
-// ─── PLAYER LEFT ─────────────────────────────────────────────────────────────
 function onPlayerLeft(msg) {
   addChatSys(`❌ ${msg.name} saiu da sala.`);
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  Render helpers
-// ═══════════════════════════════════════════════════════════════════════════════
 function renderFighters(fighters, turnName) {
   fighters.forEach((f, i) => {
     document.getElementById(`fname-${i}`).textContent  = `${f.clsEmoji} ${f.name}`;
@@ -1029,7 +982,6 @@ function renderFighters(fighters, turnName) {
       document.getElementById(`card-${i}`).style.boxShadow = '';
     }
 
-    // Shield indicator
     const shieldEl = document.getElementById(`shield-${i}`);
     if (f.defending) shieldEl.classList.add('visible');
     else             shieldEl.classList.remove('visible');
@@ -1076,9 +1028,6 @@ function updateRanking(ranking) {
   ).join('');
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  Animations
-// ═══════════════════════════════════════════════════════════════════════════════
 function animateSprite(idx, cls) {
   const el = document.getElementById(`sprite-${idx}`);
   el.classList.remove('attack-anim','hit-anim','defend-anim','special-anim','heal-anim');
@@ -1104,35 +1053,28 @@ function screenShake() {
     document.getElementById('arena').classList.remove('screen-shake'), { once: true });
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  Actions
-// ═══════════════════════════════════════════════════════════════════════════════
 function doAction(action) { if (ws) ws.send(JSON.stringify({ type:'ACTION', action })); }
 
-// Called from arena "Pronto" button — marks player ready without closing shop
+// pronto sem fechar a loja
 function requestRematch() {
   if (!ws || myRematchVoted) return;
   myRematchVoted = true;
   ws.send(JSON.stringify({ type: 'REMATCH' }));
-  // UI update will arrive via REMATCH_VOTE (voterName === myName)
 }
 
-// Called from modal "Pronto" button — closes modal and marks ready
+// fecha modal e marca pronto
 function requestRematchFromModal() {
   document.getElementById('game-over').classList.remove('visible');
   requestRematch();
 }
 
-// Called from modal "Ver Loja" button — just closes modal, shop stays open
+// fecha modal, loja continua aberta
 function goToShop() {
   document.getElementById('game-over').classList.remove('visible');
 }
 
 function buyItem(item) { if (ws) ws.send(JSON.stringify({ type:'BUY', item })); }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  Chat
-// ═══════════════════════════════════════════════════════════════════════════════
 document.getElementById('chat-input').addEventListener('keydown', e => {
   if (e.key === 'Enter') sendChat();
 });
@@ -1149,9 +1091,6 @@ function quickEmoji(em) {
   inp.focus();
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  History log
-// ═══════════════════════════════════════════════════════════════════════════════
 function addHistoryRaw(text) {
   let cls = 'sys';
   if (text.includes('atacou'))    cls = 'attack';
@@ -1170,9 +1109,6 @@ function addHistory(text, cls='sys') {
   log.scrollTop = log.scrollHeight;
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  Status bar
-// ═══════════════════════════════════════════════════════════════════════════════
 function setStatus(msg, error=false) {
   const el = document.getElementById('status-bar');
   el.textContent = msg;
@@ -1180,9 +1116,6 @@ function setStatus(msg, error=false) {
   if (error) document.getElementById('btn-join').disabled = false;
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  Chat system messages
-// ═══════════════════════════════════════════════════════════════════════════════
 function addChatSys(text) {
   const el = document.createElement('div');
   el.className = 'chat-msg sys';
@@ -1192,9 +1125,6 @@ function addChatSys(text) {
   log.scrollTop = log.scrollHeight;
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-//  Escape HTML
-// ═══════════════════════════════════════════════════════════════════════════════
 function esc(s) {
   return String(s)
     .replace(/&/g,'&amp;')

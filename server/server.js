@@ -5,11 +5,9 @@ const fs   = require('fs');
 const path = require('path');
 const { WebSocketServer } = require('ws');
 
-// ─── Config ───────────────────────────────────────────────────────────────────
 const PORT = 3000;
 const CLIENT_FILE = path.join(__dirname, '..', 'client', 'index.html');
 
-// ─── Class definitions ────────────────────────────────────────────────────────
 const CLASSES = {
   warrior: {
     name: 'Guerreiro',
@@ -40,17 +38,16 @@ const CLASSES = {
   },
 };
 
-// ─── Rooms & state ────────────────────────────────────────────────────────────
-const rooms = new Map();   // roomId → Room
+const rooms = new Map(); // roomId → Room
 
 class Room {
   constructor(id) {
     this.id          = id;
-    this.fighters    = [];   // max 2 Player
+    this.fighters    = [];
     this.spectators  = [];
     this.turn        = 0;
-    this.state       = 'idle'; // 'idle' | 'battle' | 'shopping'
-    this.ranking     = {};   // playerName → wins
+    this.state       = 'idle'; // idle | battle | shopping
+    this.ranking     = {}; // playerName → wins
     this.history     = [];
   }
 
@@ -88,7 +85,7 @@ class Player {
     this.hp            = this.cls.maxHp;
     this.defending     = false;
     this.gold          = 0;
-    this.specialCD     = 0;  // turns until special available
+    this.specialCD     = 0; // turnos restantes para especial
     this.healCD        = 0;
     this.rematchVote   = false;
     this.equipment     = { sword: false, armor: false, amulet: false };
@@ -116,7 +113,6 @@ class Player {
   }
 }
 
-// ─── HTTP server ──────────────────────────────────────────────────────────────
 const server = http.createServer((req, res) => {
   fs.readFile(CLIENT_FILE, (err, data) => {
     if (err) { res.writeHead(404); return res.end('Not found'); }
@@ -125,7 +121,6 @@ const server = http.createServer((req, res) => {
   });
 });
 
-// ─── WebSocket server ─────────────────────────────────────────────────────────
 const wss = new WebSocketServer({ server });
 
 wss.on('connection', ws => {
@@ -140,11 +135,9 @@ wss.on('connection', ws => {
 
   ws.on('close', () => handleDisconnect(ws));
 
-  // Send server welcome
   send(ws, { type: 'CONNECTED' });
 });
 
-// ─── Message router ───────────────────────────────────────────────────────────
 function handleMessage(ws, msg) {
   switch (msg.type) {
     case 'JOIN':      return handleJoin(ws, msg);
@@ -156,7 +149,6 @@ function handleMessage(ws, msg) {
   }
 }
 
-// ─── JOIN ─────────────────────────────────────────────────────────────────────
 function handleJoin(ws, msg) {
   const { name, room: roomId, cls } = msg;
 
@@ -173,7 +165,6 @@ function handleJoin(ws, msg) {
   if (!rooms.has(roomId)) rooms.set(roomId, new Room(roomId));
   const r = rooms.get(roomId);
 
-  // Check name collision in fighters
   if (r.fighters.some(f => f.name === name.trim())) {
     return send(ws, { type: 'ERROR', message: 'Nome já em uso nesta sala' });
   }
@@ -202,7 +193,7 @@ function handleJoin(ws, msg) {
       startBattle(r);
     }
   } else {
-    // Spectator
+    // espectador
     r.spectators.push({ ws, name: player.name });
     send(ws, {
       type: 'JOINED',
@@ -219,10 +210,9 @@ function handleJoin(ws, msg) {
   }
 }
 
-// ─── Battle start ─────────────────────────────────────────────────────────────
 function startBattle(r) {
   r.state   = 'battle';
-  r.turn    = Math.random() < 0.5 ? 0 : 1; // random first turn
+  r.turn    = Math.random() < 0.5 ? 0 : 1; // quem começa é sorteado
   r.history = [];
 
   for (const f of r.fighters) {
@@ -241,7 +231,6 @@ function startBattle(r) {
   });
 }
 
-// ─── ACTION ──────────────────────────────────────────────────────────────────
 function handleAction(ws, msg) {
   const r = ws._room;
   const p = ws._player;
@@ -252,7 +241,7 @@ function handleAction(ws, msg) {
   const { action } = msg;
   let result = {};
 
-  // Decrement cooldowns at start of turn
+  // reduz cooldowns no início do turno
   if (p.specialCD > 0) p.specialCD--;
   if (p.healCD > 0)    p.healCD--;
 
@@ -303,7 +292,6 @@ function handleAction(ws, msg) {
 
   r.broadcastAll(payload);
 
-  // Check win condition
   if (opp.hp <= 0) {
     endGame(r, p, opp);
   }
@@ -321,7 +309,6 @@ function rollDamage(attacker, defender) {
   return { damage: dmg, crit };
 }
 
-// ─── End game ─────────────────────────────────────────────────────────────────
 function endGame(r, winner, loser) {
   r.state = 'shopping';
 
@@ -330,7 +317,7 @@ function endGame(r, winner, loser) {
 
   r.ranking[winner.name] = (r.ranking[winner.name] || 0) + 1;
 
-  // Reset vote flags so both must explicitly click "Pronto"
+  // ambos devem votar novamente
   for (const f of r.fighters) {
     f.rematchVote = false;
     f.shopReady   = false;
@@ -348,19 +335,17 @@ function endGame(r, winner, loser) {
   });
 }
 
-// ─── REMATCH ──────────────────────────────────────────────────────────────────
 function handleRematch(ws) {
   const r = ws._room;
   const p = ws._player;
   if (!r || !p) return;
   if (r.state !== 'shopping') return send(ws, { type: 'ERROR', message: 'Não é possível pedir revanche agora' });
-  if (p.rematchVote) return; // ignore duplicate votes
+  if (p.rematchVote) return; // voto duplicado ignorado
 
   p.rematchVote = true;
 
   const allReady = r.fighters.every(f => f.rematchVote);
 
-  // Notify everyone about the vote (and whether both are ready)
   r.broadcastAll({ type: 'REMATCH_VOTE', voterName: p.name, allReady });
 
   if (allReady) {
@@ -368,7 +353,6 @@ function handleRematch(ws) {
   }
 }
 
-// ─── CHAT ─────────────────────────────────────────────────────────────────────
 function handleChat(ws, msg) {
   const r = ws._room;
   const p = ws._player;
@@ -385,7 +369,6 @@ function handleChat(ws, msg) {
   });
 }
 
-// ─── BUY (shop) ──────────────────────────────────────────────────────────────
 const SHOP = {
   sword:  { name: 'Espada de Ferro', cost: 30, desc: '+3 dano' },
   armor:  { name: 'Armadura',        cost: 40, desc: '+10 HP' },
@@ -413,7 +396,6 @@ function handleBuy(ws, msg) {
   });
 }
 
-// ─── Disconnect ───────────────────────────────────────────────────────────────
 function handleDisconnect(ws) {
   const r = ws._room;
   const p = ws._player;
@@ -431,17 +413,15 @@ function handleDisconnect(ws) {
     r.broadcastAll({ type: 'PLAYER_LEFT', name: p.name });
   }
 
-  // Clean up empty rooms
+  // remove sala vazia
   if (r.fighters.length === 0 && r.spectators.length === 0) {
     rooms.delete(r.id);
   }
 }
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
 function rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function send(ws, data) { if (ws.readyState === 1) ws.send(JSON.stringify(data)); }
 
-// ─── Start ────────────────────────────────────────────────────────────────────
 server.listen(PORT, () => {
   console.log('\n🎮 Mini RPG Multiplayer Server');
   console.log(`   HTTP  → http://localhost:${PORT}`);
